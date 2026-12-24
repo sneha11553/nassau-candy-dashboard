@@ -1,0 +1,45 @@
+{
+  "input_file": "Nassau Candy Distributor.csv",
+  "rows_read": 10194,
+  "rows_kept": 10194,
+  "rows_removed": 0,
+  "units_imputed": 0,
+  "gp_mismatches_flagged": 0,
+  "unmatched_products_count": 0,
+  "unmatched_product_rows": 0,
+  "factory_mapping": {
+    "total_known_products": 15,
+    "products_with_factory_mapping": 10194,
+    "products_unmatched": 0,
+    "factories_with_coords": 5,
+    "mapping_status": "assumed_per_PRODUCT_FACTORY_dict_not_verified_against_external_source"
+  },
+  "cleaning_reasons": {},
+  "column_missing_original": {
+    "Row ID": 0,
+    "Order ID": 0,
+    "Order Date": 0,
+    "Ship Date": 0,
+    "Ship Mode": 0,
+    "Customer ID": 0,
+    "Country/Region": 0,
+    "City": 0,
+    "State/Province": 0,
+    "Postal Code": 0,
+    "Division": 0,
+    "Region": 0,
+    "Product ID": 0,
+    "Product Name": 0,
+    "Sales": 0,
+    "Units": 0,
+    "Gross Profit": 0,
+    "Cost": 0
+  },
+  "cleaning_decisions": {
+    "missing_values": "Rows with missing Sales/Cost/Gross Profit/Order Date/Product Name were excluded; missing Cost was derived from Sales - Gross Profit and missing Gross Profit from Sales - Cost when both Sales figures were present.",
+    "duplicates": "Rows sharing a Row ID were treated as duplicates; the first occurrence was retained.",
+    "invalid_rows": "Rows with zero/negative Sales, negative Cost, Ship Date before Order Date, or missing key fields were removed.",
+    "units": "Bad or missing Units were imputed with the product-level median (fallback to overall median) rather than dropped.",
+    "gp_consistency": "Gross Profit was kept as reported; any mismatch between Gross Profit and Sales - Cost > 0.01 was flagged rather than silently corrected."
+  }
+}

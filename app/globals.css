@@ -1,0 +1,290 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* The app is light-only: scoping dark: utilities to a .dark ancestor keeps the
+   ones shipped in shadcn components from activating under the OS color scheme. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-navy: var(--navy);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-tint-strong: var(--brand-tint-strong);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-tint-indigo: var(--tint-indigo);
+  --color-tint-amber: var(--tint-amber);
+  --color-tint-mint: var(--tint-mint);
+  --color-tint-rose: var(--tint-rose);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-teal: var(--tint-teal);
+  --color-teal: var(--teal);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.4);
+
+  --shadow-panel: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-pop: 0 10px 30px -12px rgba(16, 24, 40, 0.18), 0 2px 6px rgba(16, 24, 40, 0.04);
+  --shadow-float: 0 18px 40px -18px rgba(23, 32, 51, 0.35), 0 2px 8px rgba(23, 32, 51, 0.06);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  /* Light theme — premium financial intelligence */
+  --background: #f5f7fb;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --popover: #ffffff;
+  --popover-foreground: #172033;
+  --primary: #635bff;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f7;
+  --secondary-foreground: #172033;
+  --muted: #eef1f7;
+  --muted-foreground: #64748b;
+  --accent: #eef1f7;
+  --accent-foreground: #172033;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f1;
+  --input: #d5dce8;
+  --ring: #635bff;
+
+  --positive: #16a34a;
+  --negative: #dc2626;
+  --warning: #d97706;
+  --navy: #172033;
+  --brand: #635bff;
+  --brand-tint: #eeedff;
+  --brand-tint-strong: #dedbff;
+
+  --chart-1: #635bff;
+  --chart-2: #16a34a;
+  --chart-3: #dc2626;
+  --chart-4: #3b82f6;
+  --chart-5: #d97706;
+
+  /* Executive insight card pastels */
+  --tint-indigo: #eef0ff;
+  --tint-amber: #fdf2e2;
+  --tint-mint: #e8f7ee;
+  --tint-rose: #fdeceb;
+  --tint-sky: #e8f2fe;
+  --tint-teal: #e3f5f2;
+  --teal: #0e9384;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #172033;
+  --sidebar-primary: #635bff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1f7;
+  --sidebar-accent-foreground: #172033;
+  --sidebar-border: #e2e8f1;
+  --sidebar-ring: #635bff;
+
+  /* 3D scene palette (mirrored in scene-theme.ts for WebGL materials) */
+  --scene-bg: #eef2f9;
+  --scene-floor-top: #ffffff;
+  --scene-floor-side: #dbe3f0;
+  --scene-building: #ffffff;
+  --scene-building-side: #e8edf6;
+  --scene-detail: #cbd5e1;
+  --scene-window: #635bff;
+  --scene-road: #dde5f1;
+  --scene-road-dash: #ffffff;
+  --scene-accent: #635bff;
+  --scene-accent-2: #3b82f6;
+  --scene-grid: #d9e1ee;
+  --scene-text: #172033;
+  --scene-text-muted: #64748b;
+  --scene-shadow: rgba(23, 32, 51, 0.22);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 24%, transparent);
+  }
+
+  button,
+  [role='button'],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type='date'] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-border bg-card shadow-panel;
+  }
+
+  .label-caps {
+    @apply text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  /* Floating glass card used over the 3D stage */
+  .glass-card {
+    background: color-mix(in oklab, var(--card) 86%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 88%, transparent);
+    box-shadow: var(--shadow-float);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  .scene-surface {
+    background: var(--scene-bg);
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .recharts-cartesian-axis-tick text {
+    font-size: 11.5px;
+  }
+
+  .recharts-cartesian-grid line {
+    stroke: var(--border);
+  }
+
+  .recharts-tooltip-wrapper {
+    outline: none;
+  }
+
+  .recharts-surface:focus {
+    outline: none;
+  }
+}
+
+/* Route content entrance and the slim top navigation progress bar */
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-enter {
+  animation: route-enter 180ms ease-out both;
+}
+
+@keyframes nav-progress-slide {
+  0% {
+    transform: translateX(-65%) scaleX(0.4);
+  }
+  55% {
+    transform: translateX(18%) scaleX(0.55);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.4);
+  }
+}
+
+.nav-progress-bar {
+  animation: nav-progress-slide 1.05s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
