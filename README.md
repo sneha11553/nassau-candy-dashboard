@@ -24,7 +24,6 @@ The project combines a **Python data-cleaning and analysis pipeline** with a **N
 
 ## Dashboard Preview
 
-Screenshots are stored under `docs/screenshots/`. Replace the placeholder files with your own captures using the same filenames.
 
 | Overview | Product Profitability |
 | --- | --- |
